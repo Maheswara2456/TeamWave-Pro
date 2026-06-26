@@ -1,0 +1,152 @@
+Build a complete full-stack collaboration platform called TeamWave.
+
+TeamWave combines the best features of WhatsApp, Zoom, and Microsoft Teams.
+
+Tech Stack:
+
+* React (JavaScript only)
+* Vite
+* Tailwind CSS
+* Node.js
+* Express.js
+* Socket.io
+* MongoDB
+* JWT Authentication
+* WebRTC for video calls
+
+IMPORTANT:
+
+* Use JavaScript (.js and .jsx files only)
+* Do NOT use TypeScript
+* Production-ready folder structure
+* Clean reusable components
+* Well-commented code
+
+FEATURES
+
+Authentication:
+
+* Register
+* Login
+* Logout
+* Forgot Password
+* JWT Authentication
+* User Profile
+
+Dashboard:
+
+* Modern dark SaaS design
+* Sidebar navigation
+* Team overview
+* Recent chats
+* Notifications
+
+Chat System:
+
+* One-to-one chat
+* Group chat
+* Realtime messaging using Socket.io
+* Typing indicators
+* Online/Offline status
+* Message timestamps
+* Search users and messages
+
+Teams:
+
+* Create Team
+* Join Team
+* Team members
+* Team roles
+* Team settings
+
+Channels:
+
+* Create channel
+* Delete channel
+* Channel messages
+* Channel navigation
+
+Meetings:
+
+* Create Meeting
+* Join Meeting
+* Meeting links
+* WebRTC video calls
+* Mic on/off
+* Camera on/off
+* Participant list
+* Screen sharing ready architecture
+
+Whiteboard:
+
+* Collaborative whiteboard
+* Drawing tool
+* Eraser
+* Text tool
+
+File Sharing:
+
+* Upload files
+* Share files in chats and channels
+
+Notifications:
+
+* New message notifications
+* Team invitations
+* Meeting notifications
+
+Landing Page:
+
+Brand Name:
+TeamWave
+
+Hero Headline:
+"Chat. Meet. Create. Together."
+
+Subheadline:
+"One workspace for conversations, meetings, channels, and collaboration."
+
+Sections:
+
+* Hero
+* Product Showcase
+* Features
+* Statistics
+* Workflow
+* Testimonials
+* Pricing
+* Footer
+
+Design Inspiration:
+Premium startup quality.
+Inspired by modern SaaS products.
+Dark theme.
+Glassmorphism.
+Smooth animations.
+Professional typography.
+Responsive design.
+
+Database Collections:
+
+Users
+Teams
+Channels
+Messages
+Meetings
+Notifications
+
+Generate:
+
+* Frontend
+* Backend
+* Database models
+* API routes
+* Socket.io integration
+* Authentication middleware
+* README
+* Environment variables example
+* Complete setup instructions
+
+The application should run successfully after:
+npm install
+npm run dev
