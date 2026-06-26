@@ -58,7 +58,7 @@ export default function Teams() {
   }
 
   function onJoinSubmit(values: z.infer<typeof joinTeamSchema>) {
-    joinTeamMutation.mutate({ data: values }, {
+    joinTeamMutation.mutate({ teamId: "", data: values } as any, {
       onSuccess: () => {
         toast({ title: "Joined team successfully" });
         setJoinOpen(false);

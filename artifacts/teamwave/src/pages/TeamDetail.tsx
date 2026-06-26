@@ -52,8 +52,8 @@ export default function TeamDetail({ params }: { params: { teamId: string } }) {
   });
 
   const { data: channels, isLoading: loadingChannels } = useListChannels(
-    { teamId },
-    { query: { enabled: !!teamId, queryKey: getListChannelsQueryKey({ teamId }) } }
+    teamId,
+    { query: { enabled: !!teamId, queryKey: getListChannelsQueryKey(teamId) } }
   );
 
   const { data: members, isLoading: loadingMembers } = useListTeamMembers(
@@ -79,12 +79,12 @@ export default function TeamDetail({ params }: { params: { teamId: string } }) {
 
   function onCreateChannelSubmit(values: z.infer<typeof createChannelSchema>) {
     createChannelMutation.mutate(
-      { data: { ...values, teamId } as any }, // Assuming API knows teamId or it's in body
+      { teamId, data: values },
       {
         onSuccess: (channel) => {
           toast({ title: "Channel created" });
           setCreateChannelOpen(false);
-          queryClient.invalidateQueries({ queryKey: getListChannelsQueryKey({ teamId }) });
+          queryClient.invalidateQueries({ queryKey: getListChannelsQueryKey(teamId) });
           createChannelForm.reset();
         },
         onError: () => toast({ variant: "destructive", title: "Failed to create channel" })
