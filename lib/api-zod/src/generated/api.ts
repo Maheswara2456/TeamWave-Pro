@@ -246,6 +246,26 @@ export const DeleteTeamResponse = zod.void()
 
 
 /**
+ * @summary Join a team using only an invite code
+ */
+export const JoinTeamByCodeBody = zod.object({
+  "inviteCode": zod.string()
+})
+
+export const JoinTeamByCodeResponse = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "description": zod.string().nullish(),
+  "avatar": zod.string().nullish(),
+  "ownerId": zod.string(),
+  "inviteCode": zod.string().optional(),
+  "memberCount": zod.number().optional(),
+  "channelCount": zod.number().optional(),
+  "createdAt": zod.coerce.date().optional()
+})
+
+
+/**
  * @summary Join a team via invite code
  */
 export const JoinTeamParams = zod.object({

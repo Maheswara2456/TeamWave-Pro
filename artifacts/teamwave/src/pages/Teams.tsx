@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useListTeams, useCreateTeam, useJoinTeam, getListTeamsQueryKey } from "@workspace/api-client-react";
+import { useListTeams, useCreateTeam, useJoinTeamByCode, getListTeamsQueryKey } from "@workspace/api-client-react";
 import { Users, Plus, Link as LinkIcon, Building } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
@@ -28,7 +28,7 @@ const joinTeamSchema = z.object({
 export default function Teams() {
   const { data: teams, isLoading } = useListTeams();
   const createTeamMutation = useCreateTeam();
-  const joinTeamMutation = useJoinTeam();
+  const joinTeamMutation = useJoinTeamByCode();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
@@ -58,14 +58,14 @@ export default function Teams() {
   }
 
   function onJoinSubmit(values: z.infer<typeof joinTeamSchema>) {
-    joinTeamMutation.mutate({ teamId: "", data: values } as any, {
+    joinTeamMutation.mutate({ data: { inviteCode: values.inviteCode.toUpperCase() } }, {
       onSuccess: () => {
-        toast({ title: "Joined team successfully" });
+        toast({ title: "Joined team successfully!" });
         setJoinOpen(false);
         queryClient.invalidateQueries({ queryKey: getListTeamsQueryKey() });
         joinForm.reset();
       },
-      onError: () => toast({ variant: "destructive", title: "Failed to join team" })
+      onError: () => toast({ variant: "destructive", title: "Team not found. Check the invite code and try again." })
     });
   }
 

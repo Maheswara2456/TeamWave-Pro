@@ -65,6 +65,24 @@ router.post("/", authMiddleware, async (req: AuthRequest, res: Response) => {
   }
 });
 
+// POST /api/teams/join-by-code
+router.post("/join-by-code", authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const { inviteCode } = req.body;
+    if (!inviteCode) { res.status(400).json({ error: "Invite code required" }); return; }
+    const team = await Team.findOne({ inviteCode: inviteCode.toString().toUpperCase() });
+    if (!team) { res.status(404).json({ error: "No team found with that invite code" }); return; }
+    const alreadyMember = team.members.some((m) => m.userId.toString() === req.userId);
+    if (!alreadyMember) {
+      team.members.push({ userId: new mongoose.Types.ObjectId(req.userId), role: "member", joinedAt: new Date() });
+      await team.save();
+    }
+    res.json(await formatTeam(team));
+  } catch {
+    res.status(500).json({ error: "Failed to join team" });
+  }
+});
+
 // GET /api/teams/:teamId
 router.get("/:teamId", authMiddleware, async (req: AuthRequest, res: Response) => {
   try {

@@ -1032,6 +1032,76 @@ export const useDeleteTeam = <TError = ErrorType<unknown>,
       return useMutation(getDeleteTeamMutationOptions(options));
     }
 
+export const getJoinTeamByCodeUrl = () => {
+
+
+
+
+  return `/api/teams/join-by-code`
+}
+
+/**
+ * @summary Join a team using only an invite code
+ */
+export const joinTeamByCode = async (joinTeamInput: JoinTeamInput, options?: RequestInit): Promise<Team> => {
+
+  return customFetch<Team>(getJoinTeamByCodeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(joinTeamInput)
+  }
+);}
+
+
+
+
+export const getJoinTeamByCodeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof joinTeamByCode>>, TError,{data: BodyType<JoinTeamInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof joinTeamByCode>>, TError,{data: BodyType<JoinTeamInput>}, TContext> => {
+
+const mutationKey = ['joinTeamByCode'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof joinTeamByCode>>, {data: BodyType<JoinTeamInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  joinTeamByCode(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type JoinTeamByCodeMutationResult = NonNullable<Awaited<ReturnType<typeof joinTeamByCode>>>
+    export type JoinTeamByCodeMutationBody = BodyType<JoinTeamInput>
+    export type JoinTeamByCodeMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Join a team using only an invite code
+ */
+export const useJoinTeamByCode = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof joinTeamByCode>>, TError,{data: BodyType<JoinTeamInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof joinTeamByCode>>,
+        TError,
+        {data: BodyType<JoinTeamInput>},
+        TContext
+      > => {
+      return useMutation(getJoinTeamByCodeMutationOptions(options));
+    }
+
 export const getJoinTeamUrl = (teamId: string,) => {
 
 

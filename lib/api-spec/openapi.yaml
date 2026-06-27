@@ -254,6 +254,25 @@ paths:
         "204":
           description: Deleted
 
+  /teams/join-by-code:
+    post:
+      operationId: joinTeamByCode
+      tags: [teams]
+      summary: Join a team using only an invite code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinTeamInput"
+      responses:
+        "200":
+          description: Joined
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Team"
+
   /teams/{teamId}/join:
     post:
       operationId: joinTeam

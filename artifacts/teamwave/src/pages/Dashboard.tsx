@@ -1,18 +1,42 @@
-import { useGetDashboardSummary, useGetRecentActivity } from "@workspace/api-client-react";
+import { useGetDashboardSummary, useGetRecentActivity, getGetDashboardSummaryQueryKey, getGetRecentActivityQueryKey } from "@workspace/api-client-react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, MessageSquare, Video, Bell, PenTool } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useLocation } from "wouter";
 
 export default function Dashboard() {
-  const { data: summary, isLoading: loadingSummary } = useGetDashboardSummary();
-  const { data: activity, isLoading: loadingActivity } = useGetRecentActivity();
+  const [, setLocation] = useLocation();
+  const { data: summary, isLoading: loadingSummary } = useGetDashboardSummary({
+    query: { queryKey: getGetDashboardSummaryQueryKey(), refetchInterval: 30000 }
+  });
+  const { data: activity, isLoading: loadingActivity } = useGetRecentActivity({
+    query: { queryKey: getGetRecentActivityQueryKey(), refetchInterval: 30000 }
+  });
 
   const stats = [
-    { label: "Teams", value: summary?.teamCount || 0, icon: Users, color: "text-blue-500" },
-    { label: "Messages", value: summary?.messageCount || 0, icon: MessageSquare, color: "text-green-500" },
-    { label: "Active Meetings", value: summary?.activeMeetings || 0, icon: Video, color: "text-purple-500" },
-    { label: "Unread", value: summary?.notificationCount || 0, icon: Bell, color: "text-amber-500" },
+    { label: "Teams", value: summary?.teamCount ?? 0, icon: Users, color: "text-blue-500" },
+    { label: "Messages", value: summary?.messageCount ?? 0, icon: MessageSquare, color: "text-green-500" },
+    { label: "Active Meetings", value: summary?.activeMeetings ?? 0, icon: Video, color: "text-purple-500" },
+    { label: "Unread", value: summary?.notificationCount ?? 0, icon: Bell, color: "text-amber-500" },
+  ];
+
+  const quickActions = [
+    {
+      icon: Users,
+      label: "Create new team",
+      href: "/teams",
+    },
+    {
+      icon: Video,
+      label: "Start meeting",
+      href: "/meetings",
+    },
+    {
+      icon: PenTool,
+      label: "New whiteboard",
+      href: "/whiteboard",
+    },
   ];
 
   return (
@@ -104,18 +128,16 @@ export default function Dashboard() {
               <CardTitle>Quick Actions</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              <div className="p-3 rounded-lg bg-secondary/50 hover:bg-secondary cursor-pointer transition-colors border border-border/50 flex items-center gap-3">
-                <Users className="h-5 w-5 text-muted-foreground" />
-                <span className="font-medium text-sm">Create new team</span>
-              </div>
-              <div className="p-3 rounded-lg bg-secondary/50 hover:bg-secondary cursor-pointer transition-colors border border-border/50 flex items-center gap-3">
-                <Video className="h-5 w-5 text-muted-foreground" />
-                <span className="font-medium text-sm">Start meeting</span>
-              </div>
-              <div className="p-3 rounded-lg bg-secondary/50 hover:bg-secondary cursor-pointer transition-colors border border-border/50 flex items-center gap-3">
-                <PenTool className="h-5 w-5 text-muted-foreground" />
-                <span className="font-medium text-sm">New whiteboard</span>
-              </div>
+              {quickActions.map((action) => (
+                <button
+                  key={action.href}
+                  onClick={() => setLocation(action.href)}
+                  className="w-full p-3 rounded-lg bg-secondary/50 hover:bg-secondary cursor-pointer transition-colors border border-border/50 flex items-center gap-3 text-left"
+                >
+                  <action.icon className="h-5 w-5 text-muted-foreground" />
+                  <span className="font-medium text-sm">{action.label}</span>
+                </button>
+              ))}
             </CardContent>
           </Card>
         </div>
